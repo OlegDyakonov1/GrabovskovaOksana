@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+<!-- версия: carousel-3 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -108,6 +109,31 @@ footer{background:var(--olive-l);padding:0 20px 90px;text-align:center;font-size
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:60px;height:60px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(44,38,35,.28);text-decoration:none}
 .fab:hover{background:var(--terra-d)}
 .fab svg{width:28px;height:28px;fill:#fff}
+
+/* carousel */
+:root{--pad:20px}
+@media(max-width:600px){:root{--pad:16px}}
+.car{position:relative}
+.car .track{position:relative;display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(-1*var(--pad));padding:4px var(--pad) 10px;scroll-padding:0 var(--pad)}
+.car .track::-webkit-scrollbar{display:none}
+.car .track>.card{flex:0 0 82%;max-width:340px;scroll-snap-align:start;margin:0}
+.car-ui{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.arr{width:44px;height:44px;border-radius:50%;border:2px solid var(--olive);background:#fff;color:var(--olive);font:700 26px/1 var(--sans);cursor:pointer;padding:0 0 3px}
+.arr:hover{background:var(--olive);color:#fff}
+.arr[disabled]{opacity:.35;pointer-events:none}
+.dots{display:flex;gap:2px}
+.dots button{width:24px;height:30px;border:0;background:none;padding:0;cursor:pointer;position:relative}
+.dots button::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:99px;background:#CDBFA8;transition:width .25s,margin .25s,background .25s}
+.dots button.on::before{width:22px;margin-left:-11px;background:var(--terra)}
+.hint{text-align:center;font-size:14px;color:var(--olive);font-weight:700;margin-top:6px}
+.car.touched .hint{display:none}
+@media(hover:hover) and (pointer:fine){.hint{display:none}}
+@media(min-width:760px){
+  .car .track>.card{flex-basis:calc((100% - 28px)/3);max-width:none}
+  .car.grid-md .track{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;margin:0;padding:0;gap:16px}
+  .car.grid-md .car-ui,.car.grid-md .hint{display:none}
+}
+
 /* mobile tuning */
 @media(max-width:859px){
   .hero .wrap>div:first-child{order:2}
@@ -196,7 +222,8 @@ footer{background:var(--olive-l);padding:0 20px 90px;text-align:center;font-size
 <section id="help">
   <div class="wrap">
     <h2>В какие моменты я могу стать вашей опорой</h2>
-    <div class="cards">
+    <div class="car grid-md" data-car>
+      <div class="track">
       <article class="card">
         <span class="chip">Планирование, ЭКО, ожидание</span>
         <h3>На пути к малышу</h3>
@@ -221,6 +248,13 @@ footer{background:var(--olive-l);padding:0 20px 90px;text-align:center;font-size
         <p>Когда роды пошли не по плану, малыш родился раньше срока или нуждается в особом внимании на первом году жизни.</p>
         <p>Помогаю маме прожить послеродовой шок и чувство вины, успокоить гипертревогу и, как специалист ранней помощи, обучаю чутко понимать сигналы крохи, организовать развивающий быт и укрепить вашу привязанность.</p>
       </article>
+      </div>
+      <div class="car-ui">
+        <button class="arr prev" type="button" aria-label="Назад">‹</button>
+        <div class="dots" role="tablist" aria-label="Выбор карточки"></div>
+        <button class="arr next" type="button" aria-label="Вперёд">›</button>
+      </div>
+      <p class="hint">← Свайпните, чтобы увидеть все →</p>
     </div>
   </div>
 </section>
@@ -250,32 +284,37 @@ footer{background:var(--olive-l);padding:0 20px 90px;text-align:center;font-size
   <div class="wrap">
     <h2>Форматы бережной поддержки</h2>
     <p class="narrow" style="margin-bottom:26px">Вам не нужно формулировать «сложный психологический запрос», чтобы написать мне. Достаточно ощущения, что сейчас вам непросто. На онлайн-встречу можно прийти прямо с малышом на руках, без макияжа и подготовки — здесь вам рады любой.</p>
-    <div class="cards">
+    <div class="car" data-car>
+      <div class="track">
       <article class="card price">
         <h3>Знакомство-созвон, 15 минут</h3>
         <div class="sum">Бесплатно</div>
         <p>Короткая встреча по аудио или видеосвязи. Вы расскажете в общих чертах о своей ситуации, услышите мой голос и почувствуете, откликается ли вам мой подход.</p>
-        <a class="btn small tg" href="#">Записаться на знакомство</a>
       </article>
       <article class="card price">
         <h3>Бережная индивидуальная консультация, 55–60 минут</h3>
         <div class="sum">[Сумма] ₽</div>
         <p>Онлайн по видеосвязи или очно в [Город]. Глубокая поддержка, разбор вашей ситуации и подбор телесных практик самопомощи, которые останутся с вами.</p>
-        <a class="btn small tg" href="#">Выбрать время</a>
       </article>
       <article class="card price olive">
         <h3>Ранняя помощь и поддержка мамы «торопыжки», 60 минут</h3>
         <div class="sum">[Сумма] ₽</div>
         <p>Двойная опора: бережная работа с эмоциональным состоянием мамы после преждевременных или сложных родов и практические рекомендации по контакту, уходу и развитию малыша первого года жизни.</p>
-        <a class="btn small tg" href="#">Записаться</a>
       </article>
       <article class="card price">
         <h3>Личный чат для мамы, неделя сопровождения</h3>
         <div class="sum">[Сумма] ₽</div>
         <p>Идеально, если с грудничком на руках невозможно выделить час тишины на видеозвонок. Вы пишете мне или записываете голосовые сообщения в закрытом чате в течение недели, когда накрывает тревога или нужен совет, а я бережно отвечаю и поддерживаю вас.</p>
-        <a class="btn small tg" href="#">Хочу поддержку в чате</a>
       </article>
+      </div>
+      <div class="car-ui">
+        <button class="arr prev" type="button" aria-label="Назад">‹</button>
+        <div class="dots" role="tablist" aria-label="Выбор карточки"></div>
+        <button class="arr next" type="button" aria-label="Вперёд">›</button>
+      </div>
+      <p class="hint">← Свайпните, чтобы увидеть все →</p>
     </div>
+    <div class="btns" style="justify-content:center;margin-top:22px"><a class="btn tg" href="#">Написать и выбрать формат</a></div>
     <div class="progs">Авторские программы: «В ожидании чуда» · «Мягкие роды» · «Мы дома: мама и торопыжка»</div>
   </div>
 </section>
@@ -330,6 +369,33 @@ document.querySelectorAll("a.wa").forEach(function(a){a.href=wa;a.target="_blank
 var b=document.getElementById("burger"), m=document.getElementById("mnav");
 b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o);});
 m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){m.classList.remove("open");b.setAttribute("aria-expanded","false");});});
+
+document.querySelectorAll("[data-car]").forEach(function(c){
+  var t=c.querySelector(".track"),cards=[].slice.call(t.children),dots=c.querySelector(".dots"),
+      pv=c.querySelector(".prev"),nx=c.querySelector(".next"),reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  cards.forEach(function(card,i){var d=document.createElement("button");d.type="button";d.setAttribute("aria-label","Карточка "+(i+1));
+    d.onclick=function(){t.scrollTo({left:card.offsetLeft-cards[0].offsetLeft,behavior:reduce?"auto":"smooth"})};dots.appendChild(d)});
+  var step=function(){return cards[0].offsetWidth+14};
+  function upd(){
+    var end=t.scrollLeft+t.clientWidth>=t.scrollWidth-4,i=end?cards.length-1:Math.round(t.scrollLeft/step());
+    [].forEach.call(dots.children,function(d,k){d.classList.toggle("on",k===i)});
+    pv.disabled=t.scrollLeft<4;nx.disabled=end;
+  }
+  t.addEventListener("scroll",upd,{passive:true});
+  t.addEventListener("touchstart",function(){c.classList.add("touched")},{passive:true,once:true});
+  pv.onclick=function(){t.scrollBy({left:-step(),behavior:reduce?"auto":"smooth"})};
+  nx.onclick=function(){t.scrollBy({left:step(),behavior:reduce?"auto":"smooth"})};
+  upd();addEventListener("resize",upd);
+  // один раз «подталкиваем» ленту, чтобы показать, что её можно листать
+  if(!reduce&&"IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(e){
+      if(!e[0].isIntersecting)return;io.disconnect();
+      if(t.scrollWidth<=t.clientWidth+10||t.scrollLeft>0)return;
+      t.style.scrollSnapType="none";t.scrollTo({left:70,behavior:"smooth"});
+      setTimeout(function(){t.scrollTo({left:0,behavior:"smooth"});setTimeout(function(){t.style.scrollSnapType=""},500)},650);
+    },{threshold:.7});io.observe(t);
+  }
+});
 </script>
 </body>
 </html>
