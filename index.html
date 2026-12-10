@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Грабовскова Оксана — перинатальный психолог и специалист ранней помощи</title>
+<meta name="description" content="Бережная психологическая и телесная поддержка женщин на пути к материнству, в беременность и после родов. Онлайн и очно в Ростове-на-Дону.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF8F3; --honey:#F3E9D9; --text:#2C2623;
+  --olive:#7A8B71; --olive-l:#E6EBE3; --terra:#C86D51; --terra-d:#A9553B;
+  --r:20px;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 var(--sans);-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15}
+h1{font-size:clamp(34px,8vw,58px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,6vw,40px);margin-bottom:20px}
+h3{font-size:22px;margin-bottom:10px}
+p+p{margin-top:14px}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--honey)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{text-decoration:none;font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.15}
+.logo small{display:block;font:600 12px var(--sans);color:var(--olive)}
+nav{display:none;gap:22px;font-size:15px;font-weight:600}
+nav a{text-decoration:none}nav a:hover{color:var(--terra)}
+.burger{background:var(--olive-l);border:0;border-radius:14px;width:44px;height:44px;font-size:22px;color:var(--text);cursor:pointer}
+.mnav{display:none;flex-direction:column;padding:6px 20px 16px;border-top:1px solid var(--honey)}
+.mnav.open{display:flex}
+.mnav a{padding:12px 0;text-decoration:none;font-weight:600;border-bottom:1px solid var(--honey)}
+@media(min-width:860px){nav{display:flex}.burger,.mnav{display:none!important}}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--terra);color:#fff;font:700 16px var(--sans);text-decoration:none;border:2px solid var(--terra);transition:background .2s}
+.btn:hover{background:var(--terra-d);border-color:var(--terra-d)}
+.btn.ghost{background:transparent;color:var(--terra-d)}
+.btn.ghost:hover{background:var(--terra);color:#fff}
+.btn.small{min-height:46px;padding:0 20px;font-size:15px;margin-top:16px}
+
+/* hero */
+.hero{padding:32px 0 56px}
+.hero .wrap{display:grid;gap:28px}
+.photo{aspect-ratio:4/5;max-height:520px;width:100%;border-radius:28px;background:linear-gradient(160deg,var(--honey),var(--olive-l));display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--olive);font-weight:600;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.tag{display:inline-block;background:var(--olive-l);color:#4F5E48;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;margin-bottom:18px}
+.lead{margin-top:18px;font-size:18px}
+.note{margin-top:16px;font-size:14px;color:#6B5F57}
+@media(min-width:860px){.hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center;gap:56px}.hero .photo{order:2}}
+
+/* blocks */
+.honey{background:var(--honey)}
+.narrow{max-width:700px}
+.cards{display:grid;gap:16px}
+@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border-radius:var(--r);padding:26px 24px;border:1px solid var(--honey)}
+.card.olive{border:2px solid var(--olive);background:var(--olive-l)}
+.card .chip{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--honey);color:var(--terra-d);margin-bottom:12px}
+.card.olive .chip{background:var(--olive);color:#fff}
+.card p{font-size:16px}
+.card p:first-of-type{color:#6B5F57}
+
+/* about */
+.about{display:grid;gap:28px}
+.about .photo{aspect-ratio:1/1}
+@media(min-width:860px){.about{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}}
+.diplomas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 10px;margin-top:20px}
+.dip{flex:0 0 170px;aspect-ratio:3/4;scroll-snap-align:start;border-radius:16px;background:var(--honey);border:1px dashed var(--olive);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:14px;color:var(--olive);font-weight:600}
+.dip img{width:100%;height:100%;object-fit:cover;border-radius:16px}
+
+/* prices */
+.price{display:flex;flex-direction:column}
+.price .sum{font:700 26px var(--serif);color:var(--terra-d);margin:-2px 0 10px}
+.price .btn{margin-top:auto;align-self:flex-start}
+.price p{margin-bottom:16px}
+.progs{margin-top:20px;background:var(--olive-l);border-radius:var(--r);padding:20px 24px;font-weight:600}
+
+/* faq */
+details{background:#fff;border-radius:var(--r);border:1px solid var(--honey);margin-bottom:12px}
+summary{list-style:none;cursor:pointer;padding:18px 56px 18px 22px;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--olive-l);color:var(--olive);text-align:center;line-height:27px;font-size:20px}
+details[open] summary::after{content:"–"}
+details p{padding:0 22px 20px}
+
+/* footer */
+.final{background:var(--olive-l);text-align:center;border-radius:32px 32px 0 0}
+.final .narrow{margin:0 auto}
+.final .btns{justify-content:center}
+footer{background:var(--olive-l);padding:0 20px 90px;text-align:center;font-size:14px;color:#5E6B57}
+
+/* floating */
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(44,38,35,.28);text-decoration:none}
+.fab:hover{background:var(--terra-d)}
+.fab svg{width:28px;height:28px;fill:#fff}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ЗАМЕНИТЕ: USERNAME (Telegram), 79000000000 (WhatsApp, без +) -->
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Грабовскова Оксана <small>Перинатальный и телесный психолог</small></a>
+    <nav aria-label="Меню">
+      <a href="#help">С чем я помогаю</a>
+      <a href="#help-early">Мамам торопыжек</a>
+      <a href="#about">Обо мне и методе</a>
+      <a href="#prices">Программы и цены</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <button class="burger" aria-label="Открыть меню" aria-expanded="false" id="burger">☰</button>
+  </div>
+  <div class="mnav" id="mnav">
+    <a href="#help">С чем я помогаю</a>
+    <a href="#help-early">Мамам торопыжек</a>
+    <a href="#about">Обо мне и методе</a>
+    <a href="#prices">Программы и цены</a>
+    <a href="#contacts">Контакты</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap">
+    <div class="photo" role="img" aria-label="Портрет психолога">
+      <!-- Вставьте фото: <img src="photo.jpg" alt="[Имя], перинатальный психолог"> -->
+      Здесь будет ваш тёплый портрет
+    </div>
+    <div>
+      <span class="tag">Перинатальный психолог • Специалист ранней помощи • Телесная терапия</span>
+      <h1>Чтобы у мамы были силы любить, сначала нужно обнять саму маму.</h1>
+      <p class="lead">Бережная психологическая и телесная поддержка женщины на пути к материнству, в беременность, после родов и в первые годы жизни малыша. Онлайн по всему миру и очно в Ростове-на-Дону.</p>
+      <div class="btns">
+        <a class="btn tg" href="#">Написать в Telegram</a>
+        <a class="btn wa" href="#">Написать в WhatsApp</a>
+      </div>
+      <p class="note">Можно начать с бесплатного 15-минутного созвона-знакомства, чтобы почувствовать, комфортно ли вам со мной.</p>
+    </div>
+  </div>
+</section>
+
+<section class="honey">
+  <div class="wrap narrow">
+    <h2>Материнство не всегда идёт по сценарию из книжек</h2>
+    <p>Иногда вместо обещанной безусловной радости приходят растерянность, страх перед родами или слёзы от бессилия в три часа ночи. Бывает больно и одиноко, если беременность долго не наступает. Бывает страшно, если малыш поторопился родиться раньше срока и вам пришлось пройти через больницы и разлуку.</p>
+    <p>Если сейчас вы чувствуете, что устали «держаться» — со мной можно выдохнуть. Здесь вас не будут оценивать, учить жизни или говорить «возьми себя в руки». Мы вместе бережно снимем тревогу из мыслей и напряжение из тела, чтобы вы снова почувствовали опору под ногами и тихую радость рядом со своим ребёнком.</p>
+  </div>
+</section>
+
+<section id="help">
+  <div class="wrap">
+    <h2>В какие моменты я могу стать вашей опорой</h2>
+    <div class="cards">
+      <article class="card">
+        <span class="chip">Планирование, ЭКО, ожидание</span>
+        <h3>На пути к малышу</h3>
+        <p>Когда беременность долго не наступает, а тело живёт в бесконечном напряжении от анализов, протоколов и надежд.</p>
+        <p>Помогаю снизить уровень хронического стресса, проработать телесные и психологические блоки, вернуть доверие своему телу и бережно прожить опыт потерь, если он был на вашем пути.</p>
+      </article>
+      <article class="card">
+        <span class="chip">Беременность и подготовка к родам</span>
+        <h3>В ожидании чуда</h3>
+        <p>Когда тревожные мысли мешают наслаждаться беременностью, пугает боль, неизвестность или прошлый тяжёлый опыт.</p>
+        <p>Мы успокоим ум и подготовим тело к родам через мягкие практики дыхания и саморегуляции, чтобы вы шли в роды с ощущением внутренней силы и контакта с малышом.</p>
+      </article>
+      <article class="card">
+        <span class="chip">Выгорание, слёзы, адаптация</span>
+        <h3>После родов</h3>
+        <p>Когда вы бесконечно устали от недосыпа и «дня сурка», чувствуете вину («я плохая мать»), раздражение на близких или пустоту внутри.</p>
+        <p>Помогаю бережно пройти послеродовую адаптацию, выйти из апатии и выгорания, вернуть контакт со своим телом и заново выстроить тёплые отношения с мужем.</p>
+      </article>
+      <article class="card olive" id="help-early">
+        <span class="chip">Ранняя помощь</span>
+        <h3>Особая забота — мамам «торопыжек»</h3>
+        <p>Когда роды пошли не по плану, малыш родился раньше срока или нуждается в особом внимании на первом году жизни.</p>
+        <p>Помогаю маме прожить послеродовой шок и чувство вины, успокоить гипертревогу и, как специалист ранней помощи, обучаю чутко понимать сигналы крохи, организовать развивающий быт и укрепить вашу привязанность.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="honey">
+  <div class="wrap about">
+    <div>
+      <div class="photo" role="img" aria-label="Фото в процессе работы">Фото в процессе работы</div>
+    </div>
+    <div>
+      <h2>Давайте познакомимся. Меня зовут Оксана</h2>
+      <p>Я дипломированный перинатальный психолог, телесно-ориентированный практик и специалист ранней помощи детям и семьям.</p>
+      <h3 style="margin-top:22px">Почему в моей работе мы соединяем психологию и тело?</h3>
+      <p>Потому что материнство — это на 90% телесный процесс. Когда женщина напугана или истощена, одних разговоров недостаточно: страх сжимает плечи, перехватывает дыхание и не даёт уснуть даже тогда, когда малыш спит.</p>
+      <p>На наших встречах мы не просто беседуем. Я даю простые, очень мягкие телесные практики саморегуляции, которые помогают сбросить напряжение прямо здесь и сейчас. А мои знания в области раннего развития малыша позволяют поддержать вас комплексно: чтобы спокойно было и вам, и вашему ребёнку.</p>
+      <div class="diplomas" aria-label="Дипломы и сертификаты">
+        <div class="dip">Диплом: перинатальная психология</div>
+        <div class="dip">Диплом: ИРАВ</div>
+        <div class="dip">Сертификат: телесные практики</div>
+        <div class="dip">Ещё сертификат</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <h2>Форматы бережной поддержки</h2>
+    <p class="narrow" style="margin-bottom:26px">Вам не нужно формулировать «сложный психологический запрос», чтобы написать мне. Достаточно ощущения, что сейчас вам непросто. На онлайн-встречу можно прийти прямо с малышом на руках, без макияжа и подготовки — здесь вам рады любой.</p>
+    <div class="cards">
+      <article class="card price">
+        <h3>Знакомство-созвон, 15 минут</h3>
+        <div class="sum">Бесплатно</div>
+        <p>Короткая встреча по аудио или видеосвязи. Вы расскажете в общих чертах о своей ситуации, услышите мой голос и почувствуете, откликается ли вам мой подход.</p>
+        <a class="btn small tg" href="#">Записаться на знакомство</a>
+      </article>
+      <article class="card price">
+        <h3>Бережная индивидуальная консультация, 55–60 минут</h3>
+        <div class="sum">[Сумма] ₽</div>
+        <p>Онлайн по видеосвязи или очно в [Город]. Глубокая поддержка, разбор вашей ситуации и подбор телесных практик самопомощи, которые останутся с вами.</p>
+        <a class="btn small tg" href="#">Выбрать время</a>
+      </article>
+      <article class="card price olive">
+        <h3>Ранняя помощь и поддержка мамы «торопыжки», 60 минут</h3>
+        <div class="sum">[Сумма] ₽</div>
+        <p>Двойная опора: бережная работа с эмоциональным состоянием мамы после преждевременных или сложных родов и практические рекомендации по контакту, уходу и развитию малыша первого года жизни.</p>
+        <a class="btn small tg" href="#">Записаться</a>
+      </article>
+      <article class="card price">
+        <h3>Личный чат для мамы, неделя сопровождения</h3>
+        <div class="sum">[Сумма] ₽</div>
+        <p>Идеально, если с грудничком на руках невозможно выделить час тишины на видеозвонок. Вы пишете мне или записываете голосовые сообщения в закрытом чате в течение недели, когда накрывает тревога или нужен совет, а я бережно отвечаю и поддерживаю вас.</p>
+        <a class="btn small tg" href="#">Хочу поддержку в чате</a>
+      </article>
+    </div>
+    <div class="progs">Авторские программы: «В ожидании чуда» · «Мягкие роды» · «Мы дома: мама и торопыжка»</div>
+  </div>
+</section>
+
+<section class="honey">
+  <div class="wrap narrow">
+    <h2>Ответы на частые волнения</h2>
+    <details>
+      <summary>А что, если малыш заплачет прямо во время нашей онлайн-встречи?</summary>
+      <p>Это абсолютно нормально и естественно! Я перинатальный специалист и мама: вы сможете в любой момент покормить, переодеть или покачать малыша. Более того, мы можем прямо в моменте мягко разобрать сигналы ребёнка.</p>
+    </details>
+    <details>
+      <summary>Я никогда не была у психолога и не знаю, с чего начать разговор…</summary>
+      <p>Вам не нужно готовить речь. Я сама бережно проведу вас за руку с помощью мягких вопросов. А если говорить пока совсем трудно — мы начнём с дыхания и расслабления тела.</p>
+    </details>
+    <details>
+      <summary>Сколько встреч мне понадобится?</summary>
+      <p>Облегчение и ощущение, что вы больше не одна, приходят уже после первой встречи. Кому-то достаточно 1–2 консультаций, чтобы выдохнуть и получить опору, а кто-то выбирает бережное сопровождение на период беременности или первых месяцев жизни малыша. Решение всегда за вами.</p>
+    </details>
+  </div>
+</section>
+
+<section class="final" id="contacts">
+  <div class="wrap narrow">
+    <h2>Давайте начнём с тёплого разговора</h2>
+    <p>Напишите мне в удобный мессенджер пару слов о себе или просто отправьте слово «Поддержка» — я отвечу вам при первой возможности, и мы подберём удобное время.</p>
+    <div class="btns">
+      <a class="btn tg" href="#">Написать в Telegram</a>
+      <a class="btn ghost wa" href="#">Написать в WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>© 2027 Грабовскова Оксана. Перинатальный психолог, специалист ранней помощи.</footer>
+
+<a class="fab tg" href="#" aria-label="Написать в Telegram">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.8 15.6l-.4 4c.6 0 .9-.3 1.2-.6l2.9-2.7 6 4.4c1.1.6 1.9.3 2.2-1l3.9-18.3c.4-1.600-.6-2.300-1.700-1.900L1.200 9.600c-1.500.6-1.500 1.500-.3 1.900l5.800 1.800L20.200 5c.6-.4 1.200-.2.700.2z"/></svg>
+</a>
+
+<script>
+// ===== НАСТРОЙКИ: замените на свои данные =====
+var TG_USER = "oksana_grande";        // ваш ник в Telegram без @
+var WA_PHONE = "79081846331";    // номер WhatsApp, только цифры
+var MSG = "Здравствуйте! Хочу записаться на знакомство. Мне сейчас непросто, и я бы хотела поддержки.";
+// ===============================================
+var tg = "https://t.me/" + TG_USER + "?text=" + encodeURIComponent(MSG);
+var wa = "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(MSG);
+document.querySelectorAll("a.tg").forEach(function(a){a.href=tg;a.target="_blank";a.rel="noopener"});
+document.querySelectorAll("a.wa").forEach(function(a){a.href=wa;a.target="_blank";a.rel="noopener"});
+
+var b=document.getElementById("burger"), m=document.getElementById("mnav");
+b.addEventListener("click",function(){var o=m.classList.toggle("open");b.setAttribute("aria-expanded",o);});
+m.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){m.classList.remove("open");b.setAttribute("aria-expanded","false");});});
+</script>
+</body>
+</html>
