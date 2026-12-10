@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Грабовскова Оксана — перинатальный психолог и специалист ранней помощи</title>
 <meta name="description" content="Бережная психологическая и телесная поддержка женщин на пути к материнству, в беременность и после родов. Онлайн и очно в Ростове-на-Дону.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,8 @@
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{background:var(--bg);color:var(--text);font:400 17px/1.65 var(--sans);-webkit-text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:clip}
+body{-webkit-tap-highlight-color:transparent;overflow-wrap:break-word;background:var(--bg);color:var(--text);font:400 17px/1.65 var(--sans);-webkit-text-size-adjust:100%}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--olive);outline-offset:3px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
@@ -32,7 +33,7 @@ p+p{margin-top:14px}
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(251,248,243,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--honey)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
-.logo{text-decoration:none;font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.15}
+.logo{min-width:0;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:20px;line-height:1.15}
 .logo small{display:block;font:600 12px var(--sans);color:var(--olive)}
 nav{display:none;gap:22px;font-size:15px;font-weight:600}
 nav a{text-decoration:none}nav a:hover{color:var(--terra)}
@@ -52,19 +53,20 @@ nav a{text-decoration:none}nav a:hover{color:var(--terra)}
 
 /* hero */
 .hero{padding:32px 0 56px}
-.hero .wrap{display:grid;gap:28px}
-.photo{aspect-ratio:4/5;max-height:520px;width:100%;border-radius:28px;background:linear-gradient(160deg,var(--honey),var(--olive-l));display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--olive);font-weight:600;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.wrap>*,.about>*,.cards>*{min-width:0}
+.photo{aspect-ratio:4/5;max-height:520px;width:100%;max-width:420px;margin:0 auto;border-radius:28px;background:linear-gradient(160deg,var(--honey),var(--olive-l));display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--olive);font-weight:600;overflow:hidden}
 .photo img{width:100%;height:100%;object-fit:cover}
-.tag{display:inline-block;background:var(--olive-l);color:#4F5E48;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;margin-bottom:18px}
+.tag{display:inline-block;background:var(--olive-l);color:#4F5E48;font-weight:700;font-size:13px;line-height:1.45;padding:8px 14px;border-radius:14px;margin-bottom:16px}
 .lead{margin-top:18px;font-size:18px}
 .note{margin-top:16px;font-size:14px;color:#6B5F57}
-@media(min-width:860px){.hero .wrap{grid-template-columns:1.15fr .85fr;align-items:center;gap:56px}.hero .photo{order:2}}
+@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:56px}.hero .photo{order:2}}
 
 /* blocks */
 .honey{background:var(--honey)}
 .narrow{max-width:700px}
-.cards{display:grid;gap:16px}
-@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{background:#fff;border-radius:var(--r);padding:26px 24px;border:1px solid var(--honey)}
 .card.olive{border:2px solid var(--olive);background:var(--olive-l)}
 .card .chip{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--honey);color:var(--terra-d);margin-bottom:12px}
@@ -73,10 +75,11 @@ nav a{text-decoration:none}nav a:hover{color:var(--terra)}
 .card p:first-of-type{color:#6B5F57}
 
 /* about */
-.about{display:grid;gap:28px}
+.about{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
 .about .photo{aspect-ratio:1/1}
-@media(min-width:860px){.about{grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}}
-.diplomas{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 10px;margin-top:20px}
+@media(min-width:860px){.about{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}}
+.diplomas{display:flex;gap:12px;overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:6px 20px 10px;margin:20px -20px 0}
+@media(min-width:860px){.diplomas{margin:20px 0 0;padding-left:0;padding-right:0}}
 .dip{flex:0 0 170px;aspect-ratio:3/4;scroll-snap-align:start;border-radius:16px;background:var(--honey);border:1px dashed var(--olive);display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-size:14px;color:var(--olive);font-weight:600}
 .dip img{width:100%;height:100%;object-fit:cover;border-radius:16px}
 
@@ -102,9 +105,37 @@ details p{padding:0 22px 20px}
 footer{background:var(--olive-l);padding:0 20px 90px;text-align:center;font-size:14px;color:#5E6B57}
 
 /* floating */
-.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(44,38,35,.28);text-decoration:none}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;width:60px;height:60px;border-radius:50%;background:var(--terra);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(44,38,35,.28);text-decoration:none}
 .fab:hover{background:var(--terra-d)}
 .fab svg{width:28px;height:28px;fill:#fff}
+/* mobile tuning */
+@media(max-width:859px){
+  .hero .wrap>div:first-child{order:2}
+  .hero .wrap>div:last-child{order:1}
+}
+@media(max-width:600px){
+  body{font-size:16px;line-height:1.6}
+  section{padding:40px 0}
+  .hero{padding:20px 0 40px}
+  .wrap{padding:0 16px}
+  h1{font-size:30px;line-height:1.12}
+  h2{font-size:27px;margin-bottom:16px}
+  h3{font-size:20px}
+  .lead{font-size:17px}
+  .logo{font-size:17px}.logo small{font-size:11px}
+  .btns{flex-direction:column;gap:10px}
+  .btns .btn{width:100%}
+  .btn.small{width:100%;align-self:stretch}
+  .price .btn{align-self:stretch}
+  .card{padding:22px 18px}
+  .photo{max-height:380px;border-radius:22px}
+  .diplomas{margin:20px -16px 0;padding:6px 16px 10px}
+  .dip{flex-basis:140px}
+  summary{padding:16px 52px 16px 18px}
+  details p{padding:0 18px 18px}
+  .final{border-radius:24px 24px 0 0}
+  .progs{padding:16px 18px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
