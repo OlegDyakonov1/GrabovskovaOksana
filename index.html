@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<!-- версия: tall-photos-11 -->
+<!-- версия: natural-photos-12 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -181,9 +181,9 @@ details.fmt.olive{border:2px solid var(--olive);background:var(--olive-l)}
 .final .ph{--ar:4/3}
 @media(min-width:860px){
   .about{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-  .about .ph{--ar:4/5;position:sticky;top:92px}
+  .about .ph{--ar:4/5}
   .fmt-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
-  .fmt-ph{--ar:4/5;position:sticky;top:92px}
+  .fmt-ph{--ar:4/5}
   .final-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:56px;row-gap:18px;text-align:left}
   .final-grid>.ph{grid-column:1;grid-row:1/-1;--ar:1/1}
   .final-grid>h2{grid-column:2;grid-row:2}
@@ -196,15 +196,12 @@ details.fmt.olive{border:2px solid var(--olive);background:var(--olive-l)}
   .fmt .b{padding:0 18px 18px}
 }
 
-/* tall photos: show in full, no cropping */
-.ph.nat{--ar:3/4}
-.ph.nat.ok{aspect-ratio:auto}
-.ph.nat.ok img{position:static;display:block;height:auto;max-height:720px;object-fit:cover}
-.fmt .b .ph.nat{max-width:380px;margin-left:auto;margin-right:auto}
-.final .ph.nat{--ar:3/4;max-width:420px;margin-left:auto;margin-right:auto}
-@media(min-width:860px){
-  .final-grid>.ph.nat{--ar:3/4;max-width:none;margin:0}
-}
+/* photos adapt to their own proportions: no cropping */
+.ph.ok{aspect-ratio:auto}
+.ph.ok img{position:static;display:block;width:100%;height:auto;max-height:min(88vh,820px);object-fit:cover}
+.fmt .b .ph{max-width:460px;margin-left:auto;margin-right:auto}
+.final .ph{max-width:420px;margin-left:auto;margin-right:auto}
+@media(min-width:860px){.final .final-grid>.ph{max-width:none;margin:0}}
 
 /* mobile tuning */
 @media(max-width:859px){
