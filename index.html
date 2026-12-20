@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<!-- версия: brick-final-10 -->
+<!-- версия: tall-photos-11 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -196,6 +196,16 @@ details.fmt.olive{border:2px solid var(--olive);background:var(--olive-l)}
   .fmt .b{padding:0 18px 18px}
 }
 
+/* tall photos: show in full, no cropping */
+.ph.nat{--ar:3/4}
+.ph.nat.ok{aspect-ratio:auto}
+.ph.nat.ok img{position:static;display:block;height:auto;max-height:720px;object-fit:cover}
+.fmt .b .ph.nat{max-width:380px;margin-left:auto;margin-right:auto}
+.final .ph.nat{--ar:3/4;max-width:420px;margin-left:auto;margin-right:auto}
+@media(min-width:860px){
+  .final-grid>.ph.nat{--ar:3/4;max-width:none;margin:0}
+}
+
 /* mobile tuning */
 @media(max-width:859px){
   .hero .wrap>div:first-child{order:2}
@@ -362,7 +372,7 @@ details.fmt.olive{border:2px solid var(--olive);background:var(--olive-l)}
         <details class="fmt olive" name="fmt">
           <summary><span class="t">Ранняя помощь и поддержка мамы «торопыжки», 60 минут</span><span class="pr">[Сумма] ₽</span></summary>
           <div class="b"><p>Двойная опора: бережная работа с эмоциональным состоянием мамы после преждевременных или сложных родов и практические рекомендации по контакту, уходу и развитию малыша первого года жизни.</p>
-            <figure class="ph" data-label="img_4 — фото к ранней помощи" style="--ar:3/2;--pos:50% 40%"><img src="img_4.jpg" alt="Мама и малыш: ранняя помощь" width="1200" height="800" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+            <figure class="ph nat" data-label="img_4 — фото к ранней помощи" style="--pos:50% 30%"><img src="img_4.jpg" alt="Мама и малыш: ранняя помощь" width="1200" height="800" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
           </div>
         </details>
         <details class="fmt" name="fmt">
@@ -397,7 +407,7 @@ details.fmt.olive{border:2px solid var(--olive);background:var(--olive-l)}
 <section class="final" id="contacts">
   <div class="wrap final-grid">
     <h2>Давайте начнём с тёплого разговора</h2>
-    <figure class="ph" data-label="img_5 — фото для финального экрана" style="--pos:50% 25%"><img src="img_5.jpg" alt="Оксана приглашает на тёплый разговор" width="1200" height="1000" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+    <figure class="ph nat" data-label="img_5 — фото для финального экрана" style="--pos:50% 25%"><img src="img_5.jpg" alt="Оксана приглашает на тёплый разговор" width="1200" height="1000" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
     <p>Напишите мне в удобный мессенджер пару слов о себе или просто отправьте слово «Поддержка» — я отвечу вам при первой возможности, и мы подберём удобное время.</p>
     <div class="btns">
       <a class="btn tg" href="#">Написать в Telegram</a>
