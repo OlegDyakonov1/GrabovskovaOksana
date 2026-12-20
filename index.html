@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<!-- версия: menu-btn-fix-8 -->
+<!-- версия: brick-final-10 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -25,7 +25,7 @@
 <style>
 :root{
   --bg:#FBF8F3; --honey:#F3E9D9; --text:#2C2623;
-  --olive:#7A8B71; --olive-l:#E6EBE3; --terra:#C86D51; --terra-d:#A9553B;
+  --olive:#7A8B71; --olive-l:#E6EBE3; --terra:#A0522D; --terra-d:#84421F;
   --r:20px;
   --serif:'Lora',Georgia,'Times New Roman',serif;
   --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
@@ -81,7 +81,7 @@ nav a.hbtn{border:0;padding:0 20px;color:#A0522D}
 .tag{display:inline-block;background:var(--olive-l);color:#4F5E48;font-weight:700;font-size:13px;line-height:1.45;padding:8px 14px;border-radius:14px;margin-bottom:16px}
 .lead{margin-top:18px;font-size:18px}
 .note{margin-top:16px;font-size:14px;color:#6B5F57}
-@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:56px}.hero .photo{order:2}}
+@media(min-width:860px){.hero .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:56px}.hero-photo{order:2}}
 
 /* blocks */
 .honey{background:var(--honey)}
@@ -154,6 +154,48 @@ footer{background:var(--olive-l);padding:0 20px 90px;text-align:center;font-size
   .car.grid-md .car-ui,.car.grid-md .hint{display:none}
 }
 
+/* photos */
+.ph{position:relative;overflow:hidden;width:100%;aspect-ratio:var(--ar,4/5);border-radius:24px;background:linear-gradient(160deg,var(--honey),var(--olive-l));box-shadow:0 14px 34px rgba(44,38,35,.12)}
+.ph::before{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;color:var(--olive);font-weight:700;font-size:15px}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 30%)}
+.ph.ok::before{display:none}
+.hero-photo{width:100%;max-width:400px;margin:0 auto}
+.sigwrap{display:flex;justify-content:center;margin-top:16px;min-height:44px}
+.sigwrap img{display:block;max-width:70%;max-height:84px;width:auto;height:auto}
+.sigwrap:not(.ok)::before{content:attr(data-label);display:flex;align-items:center;justify-content:center;padding:10px 18px;border:1.5px dashed var(--olive);border-radius:14px;color:var(--olive);font-size:13px;font-weight:700}
+.about .ph{--ar:4/3}
+.fmt-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.fmt-ph{--ar:16/11}
+.fmt-list>*{min-width:0}
+.fmt summary{display:block}
+.fmt .t{display:block;font:600 18px/1.3 var(--serif)}
+.fmt .pr{display:block;margin-top:4px;font-weight:700;font-size:15px;color:var(--terra-d)}
+.fmt .b{padding:0 22px 22px}
+.fmt .b p{padding:0}
+.fmt .b .ph{margin-top:16px;border-radius:18px;box-shadow:none}
+details.fmt.olive{border:2px solid var(--olive);background:var(--olive-l)}
+.final-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.final-grid>*{min-width:0}
+.final-grid h2{margin:0}
+.final-grid .btns{margin-top:4px}
+.final .ph{--ar:4/3}
+@media(min-width:860px){
+  .about{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+  .about .ph{--ar:4/5;position:sticky;top:92px}
+  .fmt-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+  .fmt-ph{--ar:4/5;position:sticky;top:92px}
+  .final-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:56px;row-gap:18px;text-align:left}
+  .final-grid>.ph{grid-column:1;grid-row:1/-1;--ar:1/1}
+  .final-grid>h2{grid-column:2;grid-row:2}
+  .final-grid>p{grid-column:2;grid-row:3}
+  .final-grid>.btns{grid-column:2;grid-row:4;justify-content:flex-start}
+}
+@media(max-width:600px){
+  .ph{border-radius:20px}
+  .fmt .t{font-size:17px}
+  .fmt .b{padding:0 18px 18px}
+}
+
 /* mobile tuning */
 @media(max-width:859px){
   .hero .wrap>div:first-child{order:2}
@@ -193,9 +235,9 @@ footer{background:var(--olive-l);padding:0 20px 90px;text-align:center;font-size
   <div class="wrap bar">
     <a class="logo" href="#top" aria-label="Грабовскова Оксана — на главную"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M70 12A40 40 0 1 0 88 70" stroke-width="5"/><path d="M52 76V50" stroke-width="2"/><path d="M40 79Q52 83 64 79" stroke-width="2"/></g><path d="M52 58C52 50 47 46 40 46C40 53 45 58 52 58Z" fill="currentColor"/><path d="M52 50C52 42 57 38 64 38C64 45 59 50 52 50Z" fill="currentColor"/><circle cx="76" cy="28" r="2.4" fill="currentColor"/><circle cx="84" cy="44" r="1.7" fill="currentColor"/><circle cx="68" cy="18" r="1.4" fill="currentColor"/></svg><span>Грабовскова Оксана<small>Перинатальный и телесный психолог</small></span></a>
     <nav aria-label="Меню">
+      <a href="#about">Обо мне</a>
       <a href="#help">С чем я помогаю</a>
       <a href="#help-early">Мамам торопыжек</a>
-      <a href="#about">Обо мне</a>
       <a href="#prices">Программы и цены</a>
       <a href="#contacts">Контакты</a>
       <a class="hbtn tg" href="#">Записаться</a>
@@ -203,9 +245,9 @@ footer{background:var(--olive-l);padding:0 20px 90px;text-align:center;font-size
     <button class="burger" aria-label="Открыть меню" aria-expanded="false" id="burger">☰</button>
   </div>
   <div class="mnav" id="mnav">
+    <a href="#about">Обо мне и методе</a>
     <a href="#help">С чем я помогаю</a>
     <a href="#help-early">Мамам торопыжек</a>
-    <a href="#about">Обо мне и методе</a>
     <a href="#prices">Программы и цены</a>
     <a href="#contacts">Контакты</a>
     <a class="hbtn tg" href="#">Записаться на знакомство</a>
@@ -216,9 +258,9 @@ footer{background:var(--olive-l);padding:0 20px 90px;text-align:center;font-size
 
 <section class="hero">
   <div class="wrap">
-    <div class="photo" role="img" aria-label="Портрет психолога">
-      <!-- Вставьте фото: <img src="photo.jpg" alt="[Имя], перинатальный психолог"> -->
-      Здесь будет ваш тёплый портрет
+    <div class="hero-photo">
+      <figure class="ph" data-label="img_1 — главное фото" style="--ar:4/5;--pos:50% 18%"><img src="img_1.jpg" alt="Оксана Грабовскова — перинатальный психолог" width="1200" height="1500" fetchpriority="high" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+      <div class="sigwrap" data-label="img_signature — подпись (PNG)"><img src="img_signature.png" alt="Подпись: Оксана Грабовскова" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></div>
     </div>
     <div>
       <span class="tag">Перинатальный психолог • Специалист ранней помощи • Телесная терапия</span>
@@ -241,7 +283,28 @@ footer{background:var(--olive-l);padding:0 20px 90px;text-align:center;font-size
   </div>
 </section>
 
-<section id="help">
+<section id="about">
+  <div class="wrap">
+    <h2>Давайте познакомимся. Меня зовут Оксана</h2>
+    <div class="about">
+      <figure class="ph" data-label="img_2 — фото в работе" style="--pos:50% 30%"><img src="img_2.jpg" alt="Оксана на консультации" width="1200" height="900" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+      <div>
+        <p>Я дипломированный перинатальный психолог, телесно-ориентированный практик и специалист ранней помощи детям и семьям.</p>
+        <h3 style="margin-top:22px">Почему в моей работе мы соединяем психологию и тело?</h3>
+        <p>Потому что материнство — это на 90% телесный процесс. Когда женщина напугана или истощена, одних разговоров недостаточно: страх сжимает плечи, перехватывает дыхание и не даёт уснуть даже тогда, когда малыш спит.</p>
+        <p>На наших встречах мы не просто беседуем. Я даю простые, очень мягкие телесные практики саморегуляции, которые помогают сбросить напряжение прямо здесь и сейчас. А мои знания в области раннего развития малыша позволяют поддержать вас комплексно: чтобы спокойно было и вам, и вашему ребёнку.</p>
+        <div class="diplomas" aria-label="Дипломы и сертификаты">
+          <div class="dip">Диплом: перинатальная психология</div>
+          <div class="dip">Диплом: ИРАВ</div>
+          <div class="dip">Сертификат: телесные практики</div>
+          <div class="dip">Ещё сертификат</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="help" class="honey">
   <div class="wrap">
     <h2>В какие моменты я могу стать вашей опорой</h2>
     <div class="car grid-md" data-car>
@@ -281,62 +344,34 @@ footer{background:var(--olive-l);padding:0 20px 90px;text-align:center;font-size
   </div>
 </section>
 
-<section id="about" class="honey">
-  <div class="wrap about">
-    <div>
-      <div class="photo" role="img" aria-label="Фото в процессе работы">Фото в процессе работы</div>
-    </div>
-    <div>
-      <h2>Давайте познакомимся. Меня зовут Оксана</h2>
-      <p>Я дипломированный перинатальный психолог, телесно-ориентированный практик и специалист ранней помощи детям и семьям.</p>
-      <h3 style="margin-top:22px">Почему в моей работе мы соединяем психологию и тело?</h3>
-      <p>Потому что материнство — это на 90% телесный процесс. Когда женщина напугана или истощена, одних разговоров недостаточно: страх сжимает плечи, перехватывает дыхание и не даёт уснуть даже тогда, когда малыш спит.</p>
-      <p>На наших встречах мы не просто беседуем. Я даю простые, очень мягкие телесные практики саморегуляции, которые помогают сбросить напряжение прямо здесь и сейчас. А мои знания в области раннего развития малыша позволяют поддержать вас комплексно: чтобы спокойно было и вам, и вашему ребёнку.</p>
-      <div class="diplomas" aria-label="Дипломы и сертификаты">
-        <div class="dip">Диплом: перинатальная психология</div>
-        <div class="dip">Диплом: ИРАВ</div>
-        <div class="dip">Сертификат: телесные практики</div>
-        <div class="dip">Ещё сертификат</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="prices">
   <div class="wrap">
     <h2>Форматы бережной поддержки</h2>
     <p class="narrow" style="margin-bottom:26px">Вам не нужно формулировать «сложный психологический запрос», чтобы написать мне. Достаточно ощущения, что сейчас вам непросто. На онлайн-встречу можно прийти прямо с малышом на руках, без макияжа и подготовки — здесь вам рады любой.</p>
-    <div class="car" data-car>
-      <div class="track">
-      <article class="card price">
-        <h3>Знакомство-созвон, 15 минут</h3>
-        <div class="sum">Бесплатно</div>
-        <p>Короткая встреча по аудио или видеосвязи. Вы расскажете в общих чертах о своей ситуации, услышите мой голос и почувствуете, откликается ли вам мой подход.</p>
-      </article>
-      <article class="card price">
-        <h3>Бережная индивидуальная консультация, 55–60 минут</h3>
-        <div class="sum">[Сумма] ₽</div>
-        <p>Онлайн по видеосвязи или очно в Ростове-на-Дону. Глубокая поддержка, разбор вашей ситуации и подбор телесных практик самопомощи, которые останутся с вами.</p>
-      </article>
-      <article class="card price olive">
-        <h3>Ранняя помощь и поддержка мамы «торопыжки», 60 минут</h3>
-        <div class="sum">[Сумма] ₽</div>
-        <p>Двойная опора: бережная работа с эмоциональным состоянием мамы после преждевременных или сложных родов и практические рекомендации по контакту, уходу и развитию малыша первого года жизни.</p>
-      </article>
-      <article class="card price">
-        <h3>Личный чат для мамы, неделя сопровождения</h3>
-        <div class="sum">[Сумма] ₽</div>
-        <p>Идеально, если с грудничком на руках невозможно выделить час тишины на видеозвонок. Вы пишете мне или записываете голосовые сообщения в закрытом чате в течение недели, когда накрывает тревога или нужен совет, а я бережно отвечаю и поддерживаю вас.</p>
-      </article>
+    <div class="fmt-grid">
+      <figure class="ph fmt-ph" data-label="img_3 — фото к форматам" style="--pos:50% 30%"><img src="img_3.jpg" alt="Бережная поддержка мамы" width="1200" height="1500" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+      <div class="fmt-list">
+        <details class="fmt" name="fmt" open>
+          <summary><span class="t">Знакомство-созвон, 15 минут</span><span class="pr">Бесплатно</span></summary>
+          <div class="b"><p>Короткая встреча по аудио или видеосвязи. Вы расскажете в общих чертах о своей ситуации, услышите мой голос и почувствуете, откликается ли вам мой подход.</p></div>
+        </details>
+        <details class="fmt" name="fmt">
+          <summary><span class="t">Бережная индивидуальная консультация, 55–60 минут</span><span class="pr">[Сумма] ₽</span></summary>
+          <div class="b"><p>Онлайн по видеосвязи или очно в Ростове-на-Дону. Глубокая поддержка, разбор вашей ситуации и подбор телесных практик самопомощи, которые останутся с вами.</p></div>
+        </details>
+        <details class="fmt olive" name="fmt">
+          <summary><span class="t">Ранняя помощь и поддержка мамы «торопыжки», 60 минут</span><span class="pr">[Сумма] ₽</span></summary>
+          <div class="b"><p>Двойная опора: бережная работа с эмоциональным состоянием мамы после преждевременных или сложных родов и практические рекомендации по контакту, уходу и развитию малыша первого года жизни.</p>
+            <figure class="ph" data-label="img_4 — фото к ранней помощи" style="--ar:3/2;--pos:50% 40%"><img src="img_4.jpg" alt="Мама и малыш: ранняя помощь" width="1200" height="800" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
+          </div>
+        </details>
+        <details class="fmt" name="fmt">
+          <summary><span class="t">Личный чат для мамы, неделя сопровождения</span><span class="pr">[Сумма] ₽</span></summary>
+          <div class="b"><p>Идеально, если с грудничком на руках невозможно выделить час тишины на видеозвонок. Вы пишете мне или записываете голосовые сообщения в закрытом чате в течение недели, когда накрывает тревога или нужен совет, а я бережно отвечаю и поддерживаю вас.</p></div>
+        </details>
       </div>
-      <div class="car-ui">
-        <button class="arr prev" type="button" aria-label="Назад">‹</button>
-        <div class="dots" role="tablist" aria-label="Выбор карточки"></div>
-        <button class="arr next" type="button" aria-label="Вперёд">›</button>
-      </div>
-      <p class="hint">← Свайпните, чтобы увидеть все →</p>
     </div>
-    <div class="btns" style="justify-content:center;margin-top:22px"><a class="btn tg" href="#">Написать и выбрать формат</a></div>
+    <div class="btns" style="justify-content:center;margin-top:26px"><a class="btn tg" href="#">Написать и выбрать формат</a></div>
     <div class="progs">Авторские программы: «В ожидании чуда» · «Мягкие роды» · «Мы дома: мама и торопыжка»</div>
   </div>
 </section>
@@ -360,8 +395,9 @@ footer{background:var(--olive-l);padding:0 20px 90px;text-align:center;font-size
 </section>
 
 <section class="final" id="contacts">
-  <div class="wrap narrow">
+  <div class="wrap final-grid">
     <h2>Давайте начнём с тёплого разговора</h2>
+    <figure class="ph" data-label="img_5 — фото для финального экрана" style="--pos:50% 25%"><img src="img_5.jpg" alt="Оксана приглашает на тёплый разговор" width="1200" height="1000" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
     <p>Напишите мне в удобный мессенджер пару слов о себе или просто отправьте слово «Поддержка» — я отвечу вам при первой возможности, и мы подберём удобное время.</p>
     <div class="btns">
       <a class="btn tg" href="#">Написать в Telegram</a>
@@ -417,6 +453,13 @@ document.querySelectorAll("[data-car]").forEach(function(c){
       setTimeout(function(){t.scrollTo({left:0,behavior:"smooth"});setTimeout(function(){t.style.scrollSnapType=""},500)},650);
     },{threshold:.7});io.observe(t);
   }
+});
+
+document.querySelectorAll("details.fmt").forEach(function(d){
+  d.addEventListener("toggle",function(){
+    if(!d.open)return;
+    document.querySelectorAll("details.fmt").forEach(function(o){if(o!==d)o.open=false});
+  });
 });
 </script>
 </body>
