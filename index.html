@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<!-- версия: tz2-16 -->
+<!-- версия: tz2-17 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -32,6 +32,7 @@ h2{font-size:clamp(27px,5.5vw,38px);margin-bottom:22px}
 h3{font-size:clamp(21px,4vw,26px);margin:34px 0 12px}
 h4{font-size:19px;margin:26px 0 10px}
 p+p{margin-top:14px}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:600px){:root{--pad:16px}body{font-size:16.5px}section{padding:48px 0}}
 
@@ -85,25 +86,16 @@ nav a:hover{border-color:var(--mustard)}
   .hero .cta{flex-direction:row;flex-wrap:wrap;margin-top:12px}
 }
 
-.lead-line{margin:0 0 22px}
-.linkbtn{background:none;border:0;padding:6px 0;font:600 clamp(18px,3.6vw,22px)/1.35 var(--serif);color:var(--teal);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:6px;cursor:pointer;text-align:left}
 .cards{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:760px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1040px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.dcard h3{font-size:20px}}
 .dcard{display:flex;flex-direction:column;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(55,51,48,.08);font:inherit;color:inherit;text-align:left;text-decoration:none;border:0;padding:0;cursor:pointer;transition:transform .25s,box-shadow .25s}
 .dcard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(55,51,48,.13)}
-.dcard[aria-expanded=true]{outline:2px solid var(--mustard)}
 .dcard .ph{border-radius:0}
 .dcard .tx{display:flex;flex-direction:column;gap:10px;padding:20px 20px 22px;flex:1}
 .dcard h3{margin:0;font-size:22px}
 .dcard p{font-size:15.5px;line-height:1.55;flex:1}
 .more{font-weight:600;color:var(--teal);font-size:15.5px;text-decoration:underline;text-underline-offset:4px}
-.panel{background:#fff;border-radius:14px;padding:24px;margin-top:18px;border-top:3px solid var(--mustard);grid-column:1/-1}
-.panel[hidden]{display:none}
-.panel h3{margin:0 0 4px;font-size:22px}
-.panel ul{list-style:none;padding:0;margin:14px 0 6px;display:flex;flex-wrap:wrap;gap:8px}
-.panel a{display:block;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--milk);text-decoration:none;font-size:15.5px;color:var(--ink)}
-.panel a:hover{border-color:var(--teal)}
-.closep{background:none;border:0;font:500 15px var(--sans);color:var(--terra);cursor:pointer;padding:8px 0;text-decoration:underline}
 
 .grp{border-top:1px solid var(--line)}
 .grp:last-of-type{border-bottom:1px solid var(--line)}
@@ -162,15 +154,20 @@ details[open]>.b{animation:dopen .3s ease}
 .contacts a{color:var(--milk)}
 .contacts p{color:rgba(250,247,241,.92)}
 .who{margin:30px 0 4px;font:600 24px var(--serif);color:var(--milk)}
-.chan{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-weight:500}
+.chan{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .mono{display:block;width:72px;height:72px;border-radius:50%;margin:40px 0 0}
 footer{background:var(--teal);color:rgba(250,247,241,.85);border-top:1px solid rgba(250,247,241,.18);padding:32px 0 40px;font-size:14.5px;line-height:1.6}
 footer a{color:var(--milk)}
 footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 24px;margin:14px 0}
 footer b{color:var(--milk);font:600 18px var(--serif)}
 
-dialog{border:0;border-radius:14px;padding:28px 24px 24px;width:min(420px,calc(100% - 32px));background:var(--milk);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog{margin:auto;border:0;border-radius:14px;padding:28px 24px 24px;width:min(420px,calc(100% - 32px));background:var(--milk);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(23,76,73,.55)}
+.ch{border:0;min-height:52px}
+.ch.wa{background:#25D366;color:#073B1F}.ch.wa:hover{background:#1FB958;color:#073B1F}
+.ch.mx{background:linear-gradient(135deg,#2AA2FF 0%,#7B3FF2 100%);color:#fff}.ch.mx:hover{background:linear-gradient(135deg,#1E90EE 0%,#6A2EE0 100%);color:#fff}
+.ch.vk{background:#0077FF;color:#fff}.ch.vk:hover{background:#0066DD;color:#fff}
+.chan .btn{min-height:46px;padding:0 22px;font-size:15.5px}
 dialog h2{font-size:24px;margin-bottom:6px}
 dialog .btn{width:100%;margin-top:12px}
 dialog .x{background:none;border:0;color:#6b625a;font:500 15px var(--sans);margin-top:14px;cursor:pointer;text-decoration:underline}
@@ -206,13 +203,12 @@ dialog .x{background:none;border:0;color:#6b625a;font:500 15px var(--sans);margi
 
 <section id="topics" class="beige"><div class="wrap">
   <h2>С чем можно обратиться</h2>
-  <p class="lead-line" data-anchor><button class="linkbtn" type="button" data-group="peri" data-label="Планирование беременности, роды и материнство" aria-expanded="false" aria-controls="panel">Планирование беременности, роды и материнство ↓</button></p>
-  <div class="cards" id="cards">
-    <button class="dcard" type="button" data-group="woman" data-label="Женщина и её жизненный опыт" aria-expanded="false" aria-controls="panel"><figure class="ph fixed" data-label="card_1 — фото" style="--ar:16/10;--pos:50% 40%"><img src="card_1.jpg" alt="" width="800" height="500" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><span class="tx"><h3>Женщина и её жизненный опыт</h3><p>Отношения, границы, тело, сексуальность и возрастные изменения.</p><span class="more">Смотреть темы ↓</span></span></button>
+  <div class="cards">
+    <a class="dcard" href="#grp-peri"><figure class="ph fixed" data-label="card_4 — фото" style="--ar:16/10;--pos:50% 40%"><img src="card_4.jpg" alt="" width="800" height="500" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><span class="tx"><h3>Планирование беременности, роды и материнство</h3><p>Решение о материнстве, беременность, роды, послеродовой период и адаптация к материнству.</p><span class="more">Смотреть темы ↓</span></span></a>
+    <a class="dcard" href="#grp-woman"><figure class="ph fixed" data-label="card_1 — фото" style="--ar:16/10;--pos:50% 40%"><img src="card_1.jpg" alt="" width="800" height="500" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><span class="tx"><h3>Женщина и её жизненный опыт</h3><p>Отношения, границы, тело, сексуальность и возрастные изменения.</p><span class="more">Смотреть темы ↓</span></span></a>
     <a class="dcard" href="#preterm"><figure class="ph fixed" data-label="card_2 — фото" style="--ar:16/10;--pos:50% 40%"><img src="card_2.jpg" alt="" width="800" height="500" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><span class="tx"><h3>Недоношенные дети и ранняя помощь</h3><p>Поддержка родителей и помощь семье в общении с малышом.</p><span class="more">Смотреть раздел ↓</span></span></a>
-    <button class="dcard" type="button" data-group="loss" data-label="Потери и травматический опыт" aria-expanded="false" aria-controls="panel"><figure class="ph fixed" data-label="card_3 — фото" style="--ar:16/10;--pos:50% 40%"><img src="card_3.jpg" alt="" width="800" height="500" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><span class="tx"><h3>Потери и травматический опыт</h3><p>Потеря беременности, смерть малыша, тяжёлые роды.</p><span class="more">Смотреть темы ↓</span></span></button>
+    <a class="dcard" href="#grp-loss"><figure class="ph fixed" data-label="card_3 — фото" style="--ar:16/10;--pos:50% 40%"><img src="card_3.jpg" alt="" width="800" height="500" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure><span class="tx"><h3>Потери и травматический опыт</h3><p>Потеря беременности, смерть малыша, тяжёлые роды.</p><span class="more">Смотреть темы ↓</span></span></a>
   </div>
-  <div class="panel" id="panel" role="region" aria-labelledby="panelT" hidden><h3 id="panelT"></h3><ul></ul><button class="closep" type="button">Свернуть</button></div>
 </div></section>
 
 <section id="requests"><div class="wrap narrow">
@@ -350,7 +346,7 @@ dialog .x{background:none;border:0;color:#6b625a;font:500 15px var(--sans);margi
   <p>Перинатальный психолог<br>Телесно-ориентированный терапевт<br>Специалист ранней помощи</p>
   <p style="margin-top:12px">Онлайн и очно в Ростове-на-Дону.</p>
   <p class="ctar"><button class="btn gold" type="button" data-msg="Здравствуйте! Хочу записаться на консультацию.">Записаться на консультацию →</button></p>
-  <p class="chan"><a href="#" data-link="wa" hidden>WhatsApp</a><a href="#" data-link="max" hidden>MAX</a><a href="https://vk.ru/psyperinatal" target="_blank" rel="noopener">ВКонтакте</a></p>
+  <p class="chan"><a class="btn ch wa" href="#" data-link="wa" hidden>WhatsApp</a><a class="btn ch mx" href="#" data-link="max" hidden>MAX</a><a class="btn ch vk" href="https://vk.ru/psyperinatal" target="_blank" rel="noopener">ВКонтакте</a></p>
   <img class="mono" src="logo.png" alt="" width="72" height="72" loading="lazy">
 </div></section>
 </main>
@@ -364,9 +360,9 @@ dialog .x{background:none;border:0;color:#6b625a;font:500 15px var(--sans);margi
 
 <dialog id="chooser" aria-labelledby="chT">
   <h2 id="chT">Написать мне</h2><p>Выберите удобный мессенджер</p>
-  <a class="btn out" data-ch="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
-  <a class="btn out" data-ch="max" href="#" target="_blank" rel="noopener" hidden>MAX</a>
-  <a class="btn out" data-ch="vk" href="https://vk.ru/psyperinatal" target="_blank" rel="noopener">ВКонтакте</a>
+  <a class="btn ch wa" data-ch="wa" href="#" target="_blank" rel="noopener" hidden>WhatsApp</a>
+  <a class="btn ch mx" data-ch="max" href="#" target="_blank" rel="noopener" hidden>MAX</a>
+  <a class="btn ch vk" data-ch="vk" href="https://vk.ru/psyperinatal" target="_blank" rel="noopener">ВКонтакте</a>
   <button class="x" type="button">Закрыть</button>
 </dialog>
 
@@ -402,24 +398,13 @@ $$("#mnav a").forEach(function(a){a.onclick=function(){menu(false)}});
 var mq=matchMedia("(min-width:860px)");
 if(!mq.matches)$$("details.grp").forEach(function(d){d.open=false});
 function openFor(h){var t=h&&h.length>1&&document.getElementById(h.slice(1));if(!t)return;
-  var g=t.closest("details.grp");if(g)g.open=true;
+  var g=t.closest("details.grp");if(g){if(!mq.matches&&t===g)$$("details.grp").forEach(function(o){o.open=false});g.open=true}
   if(t.tagName==="DETAILS"&&t.classList.contains("row")){var n=t.getAttribute("name");$$('details.row[name="'+n+'"]').forEach(function(o){if(o!==t)o.open=false});t.open=true}}
 document.addEventListener("click",function(e){var a=e.target.closest('a[href^="#"]');if(a)openFor(a.getAttribute("href"))});
 addEventListener("hashchange",function(){openFor(location.hash)});openFor(location.hash);
 $$("details.row").forEach(function(d){d.addEventListener("toggle",function(){if(!d.open)return;
   $$('details.row[name="'+d.getAttribute("name")+'"]').forEach(function(o){if(o!==d)o.open=false})})});
 
-var panel=$("#panel"),trg=$$("[data-group]"),cur=null;
-function place(t){var a=t&&!mq.matches?(t.closest("[data-anchor]")||t):$("#cards");a.after(panel)}
-function show(t){var g=t.dataset.group;
-  if(cur===t){cur=null;panel.hidden=true;t.setAttribute("aria-expanded","false");return}
-  trg.forEach(function(x){x.setAttribute("aria-expanded",x===t)});cur=t;
-  $("h3",panel).textContent=t.dataset.label;var ul=$("ul",panel);ul.innerHTML="";
-  $$("#grp-"+g+" .row").forEach(function(r){var li=document.createElement("li"),a=document.createElement("a");a.href="#"+r.id;a.textContent=r.querySelector(".num").textContent+". "+r.querySelector(".t").textContent;li.appendChild(a);ul.appendChild(li)});
-  place(t);panel.hidden=false}
-trg.forEach(function(t){t.addEventListener("click",function(){show(t)})});
-$(".closep",panel).onclick=function(){var t=cur;cur=null;panel.hidden=true;if(t){t.setAttribute("aria-expanded","false");t.focus()}};
-mq.addEventListener("change",function(){if(cur)place(cur)});
 </script>
 </body>
 </html>
