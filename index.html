@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
-<!-- версия: tz2-18 -->
+<!-- версия: tz2-19 -->
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,7 +17,7 @@
 :root{--milk:#FAF7F1;--beige:#F2E9DA;--teal:#174C49;--terra:#A65331;--terra-d:#8A4325;--mustard:#DDA345;--ink:#373330;--line:rgba(23,76,73,.2);--serif:'Lora',Georgia,'Times New Roman',serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--pad:20px}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{background:var(--milk);color:var(--ink);font:400 17px/1.7 var(--sans);overflow-x:clip;overflow-wrap:break-word}
+body{background:var(--milk);color:var(--ink);font:400 17px/1.65 var(--sans);overflow-x:clip;overflow-wrap:break-word}
 img{max-width:100%}
 a{color:var(--teal)}
 :focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
@@ -27,16 +27,16 @@ a{color:var(--teal)}
 section{padding:64px 0}
 .beige{background:var(--beige)}
 h1,h2,h3,h4{font-family:var(--serif);color:var(--teal);font-weight:600;line-height:1.22}
-h1{font-size:clamp(32px,7.5vw,54px)}
-h2{font-size:clamp(27px,5.5vw,38px);margin-bottom:22px}
-h3{font-size:clamp(21px,4vw,26px);margin:34px 0 12px}
-h4{font-size:19px;margin:26px 0 10px}
+h1{font-size:clamp(28px,7vw,48px);letter-spacing:-.01em}
+h2{font-size:clamp(24px,5.4vw,34px);margin-bottom:22px}
+h3{font-size:clamp(19px,3.8vw,22px);margin:30px 0 10px}
+h4{font-size:18px;margin:24px 0 10px}
 p+p{margin-top:14px}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:600px){:root{--pad:16px}body{font-size:16.5px}section{padding:48px 0}}
+@media(max-width:600px){:root{--pad:16px}body{font-size:16px}section{padding:48px 0}}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:10px;border:1.5px solid var(--terra);background:var(--terra);color:#fff;font:500 16.5px/1.2 var(--sans);text-decoration:none;cursor:pointer;text-align:center;transition:background-color .25s,color .25s,border-color .25s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:10px;border:1.5px solid var(--terra);background:var(--terra);color:#fff;font:700 16px/1.2 var(--sans);text-decoration:none;cursor:pointer;text-align:center;transition:background-color .25s,color .25s,border-color .25s}
 .btn:hover{background:var(--terra-d);border-color:var(--terra-d)}
 .btn.out{background:transparent;color:var(--teal);border-color:var(--teal)}
 .btn.out:hover{background:var(--teal);color:#fff}
@@ -51,13 +51,13 @@ header{position:sticky;top:0;z-index:30;background:var(--milk);border-bottom:1px
 .logo img{width:48px;height:48px;border-radius:50%;flex:none}
 .logo small{display:block;font:400 12px/1.35 var(--sans);color:#6b625a;margin-top:2px}
 nav{display:none;align-items:center;gap:24px;font-size:15px;font-weight:500}
-nav a{text-decoration:none;color:var(--ink);padding:6px 0;border-bottom:2px solid transparent}
+nav a{text-decoration:none;color:var(--teal);padding:6px 0;border-bottom:2px solid transparent}
 nav a:hover{border-color:var(--mustard)}
 .hb{min-height:46px;padding:0 22px;font-size:15.5px}
 .burger{flex:none;width:46px;height:46px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--teal);font-size:20px;cursor:pointer}
 .mnav{display:none;flex-direction:column;padding:4px var(--pad) 20px;background:var(--milk);border-top:1px solid var(--line)}
 .mnav.open{display:flex}
-.mnav a{padding:15px 0;text-decoration:none;color:var(--ink);font-weight:500;border-bottom:1px solid var(--line)}
+.mnav a{padding:15px 0;text-decoration:none;color:var(--teal);font-weight:500;border-bottom:1px solid var(--line)}
 .mnav .btn{margin-top:16px}
 @media(min-width:1040px){nav{display:flex}.burger,.mnav{display:none!important}}
 
@@ -72,9 +72,9 @@ nav a:hover{border-color:var(--mustard)}
 
 .hero{padding:28px 0 56px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
-.insc{display:block;width:min(430px,100%);margin:26px auto 0;text-decoration:none;text-align:center}
+.insc{display:block;width:min(344px,100%);margin:26px auto 0;text-decoration:none;text-align:center}
 .insc img{display:block;width:100%;height:auto}
-.insc-hint{display:inline-flex;align-items:center;gap:8px;margin-top:13px;padding-bottom:3px;border-bottom:1px solid var(--teal);color:var(--teal);font-size:14px;font-weight:500;letter-spacing:.01em}
+.insc-hint{display:inline-flex;align-items:center;gap:8px;margin-top:13px;color:var(--teal);font-size:14px;font-weight:500;letter-spacing:.01em}
 .vk-mark{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--teal);color:var(--milk);font-size:11px;font-weight:700}
 .hero-intro{max-width:620px;margin:26px auto 0;text-align:left;color:var(--ink)}
 .hero-intro p+p{margin-top:12px}
@@ -91,6 +91,7 @@ nav a:hover{border-color:var(--mustard)}
   .hero-grid>.hero-visual{grid-column:2;grid-row:1/-1;align-self:start}
   .hero-grid>.hero-visual>.ph{max-width:none;margin:0}
   .hero-grid>:not(.hero-visual){grid-column:1}
+  .hero-grid>h1{grid-row:2}.hero-grid>.hl{grid-row:3}.hero-grid>.hs{grid-row:4}.hero-grid>.geo{grid-row:5}.hero-grid>.cta{grid-row:6}
   .hero .cta{flex-direction:row;flex-wrap:wrap;margin-top:12px}
 }
 
@@ -183,43 +184,57 @@ dialog .btn{width:100%;margin-top:12px}
 dialog .x{background:none;border:0;color:#6b625a;font:500 15px var(--sans);margin-top:14px;cursor:pointer;text-decoration:underline}
 @media(max-width:600px){dialog{margin:auto auto 0;width:100%;border-radius:18px 18px 0 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+.hl,.hs{font-size:17.5px}
+.hi-name{font-size:clamp(24px,5vw,30px);margin:0 0 12px}
+.insc:hover .insc-hint{color:var(--terra)}.insc:hover .vk-mark{background:var(--terra)}
+a.dcard{text-decoration:none;color:inherit}
+.em{font-weight:700;color:var(--teal)}
+.sec-sub{margin-top:0}
+.only-d{display:none}
+@media(min-width:860px){.only-d{display:block}.only-m{display:none}}
+.ch{background:var(--teal);border-color:var(--teal)}.ch:hover{background:#0f3836;border-color:#0f3836}
+.chan .btn.ch{background:transparent;border-color:rgba(250,247,241,.7);color:var(--milk)}
+.chan .btn.ch:hover{background:var(--milk);border-color:var(--milk);color:var(--teal)}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top"><img src="logo.png" alt="" width="48" height="48"><span>Оксана Грабовскова<small>Перинатальный психолог · Телесно-ориентированный терапевт</small></span></a>
+    <a class="logo" href="#top"><img src="logo.png" alt="" width="48" height="48"><span>Оксана Грабовскова<small>Перинатальный психолог<br>Телесно-ориентированный терапевт</small></span></a>
     <nav aria-label="Основное меню">
-      <a href="#topics">С чем обратиться</a><a href="#preterm">Ранняя помощь</a><a href="#about">Обо мне</a><a href="#price">Стоимость</a><a href="#faq">Вопросы</a>
+      <a href="#about">Обо мне</a><a href="#topics">Направления работы</a><a href="#preterm">Ранняя помощь</a><a href="#price">Формат и стоимость</a><a href="#contacts">Контакты</a>
       <button class="btn hb" type="button" data-msg="Здравствуйте! Хочу записаться на консультацию.">Записаться</button>
     </nav>
     <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mnav">☰</button>
   </div>
   <div class="mnav" id="mnav">
-    <a href="#topics">С чем обратиться</a><a href="#preterm">Ранняя помощь</a><a href="#about">Обо мне</a><a href="#price">Формат и стоимость</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+    <a href="#about">Обо мне</a><a href="#topics">Направления работы</a><a href="#preterm">Ранняя помощь</a><a href="#price">Формат и стоимость</a><a href="#contacts">Контакты</a>
     <button class="btn" type="button" data-msg="Здравствуйте! Хочу записаться на консультацию.">Записаться</button>
   </div>
 </header>
 
 <main id="top">
 <section class="hero"><div class="wrap hero-grid">
-  <h1>Меня зовут Оксана</h1>
-  <p class="roles">Перинатальный психолог · Телесно-ориентированный терапевт · Специалист ранней помощи</p>
-  <p class="geo">Онлайн и очно в Ростове-на-Дону</p>
+  <h1>О женщине, её теле и жизненном опыте</h1>
+  <p class="hl">Психологическая поддержка женщин в разные периоды жизни. От вопросов материнства и репродуктивного выбора до переживания утрат, кризисов и изменений в отношениях с собой.</p>
+  <p class="hs">Особое направление моей работы — поддержка семей, в которых ребёнок родился раньше срока.</p>
+  <p class="geo">Онлайн и очно в Ростове-на-Дону.</p>
   <div class="hero-visual">
     <figure class="ph" data-label="img_1 — портрет" style="--pos:50% 18%"><img src="img_1.jpg" alt="Оксана Грабовскова" width="1200" height="1500" fetchpriority="high" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
-    <a class="insc" href="https://vk.ru/psyperinatal" target="_blank" rel="noopener" aria-label="О человеке с самого начала — перейти в сообщество ВКонтакте"><img src="vk-banner.png" alt="О человеке с самого начала — моё сообщество ВКонтакте. Нажмите, чтобы перейти" width="1000" height="281"><span class="insc-hint"><span class="vk-mark" aria-hidden="true">вк</span> Моё сообщество ВКонтакте <span aria-hidden="true">↗</span></span></a>
+    <a class="insc" href="https://vk.ru/psyperinatal" target="_blank" rel="noopener" aria-label="О человеке с самого начала — перейти в сообщество ВКонтакте"><img src="vk-banner.png" alt="О человеке с самого начала — моё сообщество ВКонтакте. Нажмите, чтобы перейти" width="1000" height="281"><span class="insc-hint"><span class="vk-mark" aria-hidden="true">вк</span> Моё сообщество ВКонтакте</span></a>
     <div class="hero-intro">
-      <p>Я клинический и перинатальный психолог, телесно-ориентированный терапевт и специалист ранней помощи.</p>
+      <h2 class="hi-name">Меня зовут Оксана.</h2>
+      <p>Я клинический, перинатальный психолог, телесно-ориентированный терапевт и специалист ранней помощи.</p>
       <p>В центре моей работы — женщина, её внутренняя жизнь, отношения с собой, своим телом и другими людьми.</p>
-      <p>Особое место в моей профессиональной деятельности занимают материнство, перинатальный опыт и поддержка семей, в которых ребёнок родился раньше срока.</p>
+      <p>Особое место в моей профессиональной деятельности занимает сопровождение женщин в перинатальном периоде и поддержка семей, в которых ребёнок родился раньше срока.</p>
     </div>
   </div>
-  <div class="cta"><button class="btn" type="button" data-msg="Здравствуйте! Хочу записаться на консультацию.">Записаться</button><a class="btn out" href="#topics">С чем можно обратиться ↓</a></div>
+  <div class="cta"><button class="btn" type="button" data-msg="Здравствуйте! Хочу записаться на консультацию.">Записаться</button><a class="btn out" href="#topics">С чем можно обратиться</a></div>
 </div></section>
 
 <section id="topics" class="beige"><div class="wrap">
-  <h2>С чем можно обратиться</h2>
+  <h2>Направления моей работы</h2>
   <p class="cards-intro">Иногда сложно сразу понять, какая именно помощь вам необходима. Возможно, в одном из этих направлений вы узнаете свою историю.</p>
   <div class="cards-shell">
     <div class="cards" id="directionCards" aria-label="Направления моей работы">
@@ -227,13 +242,13 @@ dialog .x{background:none;border:0;color:#6b625a;font:500 15px var(--sans);margi
         <figure class="ph fixed" data-label="card_1 — фото" style="--ar:16/10;--pos:50% 40%"><img src="card_1.jpg" alt="" width="800" height="500" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
         <span class="tx"><h3>Женщина и её жизненный опыт</h3><p>Отношения с собой и другими, эмоциональные переживания, телесность, сексуальность, материнство и жизненные кризисы.</p><span class="more">Подробнее ＋</span></span>
       </button>
-      <button class="dcard" type="button" data-card="early" aria-expanded="false" aria-controls="cardDetail">
+      <a class="dcard" href="#preterm">
         <figure class="ph fixed" data-label="card_2 — фото" style="--ar:16/10;--pos:50% 40%"><img src="card_2.jpg" alt="" width="800" height="500" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
         <span class="tx"><h3>Недоношенные дети и ранняя помощь</h3><p>Психологическая поддержка родителей после преждевременных родов. Помощь семье в понимании особенностей ребёнка, взаимодействии с ним и поддержке его развития.</p><span class="more">Подробнее →</span></span>
-      </button>
+      </a>
       <button class="dcard" type="button" data-card="loss" aria-expanded="false" aria-controls="cardDetail">
         <figure class="ph fixed" data-label="card_3 — фото" style="--ar:16/10;--pos:50% 40%"><img src="card_3.jpg" alt="" width="800" height="500" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
-        <span class="tx"><h3>Потери и травматический опыт</h3><p>Перинатальные утраты, переживание горя, травматический опыт родов и другие события, оставившие глубокий эмоциональный след.</p><span class="more">Подробнее ＋</span></span>
+        <span class="tx"><h3>Потери и травматический опыт</h3><p>Перинатальные потери, прерывание беременности, тяжёлые роды, утрата близкого человека и переживания, связанные с травматическим опытом.</p><span class="more">Подробнее ＋</span></span>
       </button>
     </div>
   </div>
@@ -249,9 +264,9 @@ dialog .x{background:none;border:0;color:#6b625a;font:500 15px var(--sans);margi
 </div></section>
 
 <section id="preterm" class="beige"><div class="wrap">
-  <h2>Когда ребёнок рождается раньше срока</h2>
+  <h2>Особое направление моей работы</h2>
   <div class="split">
-    <div><p>Иногда знакомство с собственным ребёнком начинается в отделении реанимации. Вместо привычных представлений о первых днях материнства — медицинское оборудование, разговоры с врачами, ожидание новостей и вынужденная разлука.</p>
+    <div><h3 class="sec-sub">Когда ребёнок рождается раньше срока</h3><p>Иногда знакомство с собственным ребёнком начинается в отделении реанимации. Вместо привычных представлений о первых днях материнства — медицинское оборудование, разговоры с врачами, ожидание новостей и вынужденная разлука.</p>
 <p>В этот период практически всё внимание семьи сосредоточено на ребёнке, его здоровье и будущем.</p>
 <p>А что происходит в это время с самой женщиной?</p>
 <p>Как она переживает случившееся? Что чувствует, когда не может взять своего ребёнка на руки? Как складывается её материнство в обстоятельствах, к которым она не успела подготовиться?</p>
@@ -267,20 +282,21 @@ dialog .x{background:none;border:0;color:#6b625a;font:500 15px var(--sans);margi
 <p>Через движения, взгляд, мимику, изменение активности малыш может выражать заинтересованность, усталость, дискомфорт или потребность в отдыхе.</p>
 <p>Вместе с родителями мы учимся замечать эти сигналы и понимать, как ребёнок взаимодействует с окружающим миром.</p>
 <p>В рамках ранней помощи мы можем обсудить:</p>
-<ul class="ticks"><li>особенности развития ребёнка, родившегося раньше срока;</li><li>скорректированный возраст;</li><li>поведенческие сигналы малыша;</li><li>признаки усталости и перегрузки;</li><li>готовность ребёнка к общению;</li><li>особенности взаимодействия во время повседневного ухода;</li><li>возможности поддержки развития через общение и игру;</li><li>вопросы, которые возникают у семьи после выписки.</li></ul>
+<ul class="ticks"><li>особенности развития ребёнка, родившегося раньше срока;</li><li>скорригированный возраст;</li><li>поведенческие сигналы малыша;</li><li>признаки усталости и перегрузки;</li><li>готовность ребёнка к общению;</li><li>особенности взаимодействия во время повседневного ухода;</li><li>возможности поддержки развития через общение и игру;</li><li>вопросы, которые возникают у семьи после выписки.</li></ul>
 <p>В своей работе я придерживаюсь семейно-центрированного подхода. Мы учитываем потребности ребёнка, возможности родителей, привычный уклад и особенности жизни конкретной семьи.</p>
 <p>Мне важно, чтобы у родителей оставалось пространство для знакомства со своим ребёнком, удовольствия от общения с ним и обычной семейной жизни.</p>
 <p>Ранняя помощь в рамках моей компетенции дополняет медицинское наблюдение. Вопросы диагностики, лечения и медицинского прогноза остаются в компетенции врачей.</p>
-<p class="ctar"><button class="btn " type="button" data-msg="Здравствуйте! Хочу обсудить ситуацию моей семьи.">Обсудить ситуацию моей семьи →</button></p></div>
+<p class="ctar"><button class="btn " type="button" data-msg="Здравствуйте! Хочу записаться на консультацию.">Записаться на консультацию →</button></p></div>
     <figure class="ph" data-label="img_4 — осьминожка" style="--pos:50% 40%"><img src="img_4.jpg" alt="Вязаная осьминожка на кожаном блокноте" width="1200" height="1500" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
   </div>
 </div></section>
 
 <section id="about"><div class="wrap">
+  <h2 class="only-m">Обо мне</h2>
   <div class="split l">
     <figure class="ph" data-label="img_2 — фото с блокнотом" style="--pos:50% 25%"><img src="img_2.jpg" alt="Оксана Грабовскова с кожаным блокнотом" width="1200" height="1500" loading="lazy" onload="this.parentNode.classList.add('ok')" onerror="this.remove()"></figure>
     <div>
-      <h2>Обо мне</h2>
+      <h2 class="only-d">Обо мне</h2>
       <p class="name">Оксана Грабовскова</p>
       <p style="font-weight:500;color:var(--teal);margin-bottom:18px">Перинатальный психолог. Телесно-ориентированный терапевт. Специалист ранней помощи.</p>
       <p>В психологию я пришла в зрелом возрасте. К этому моменту за плечами у меня уже была другая профессиональная жизнь, собственный опыт материнства и достаточно большой путь личных изменений.</p>
@@ -331,16 +347,17 @@ dialog .x{background:none;border:0;color:#6b625a;font:500 15px var(--sans);margi
   <div class="rule"></div><h2>Социальная поддержка</h2>
   <p>Бывают периоды, когда психологическая помощь особенно необходима, а финансовой возможности обратиться к специалисту нет.</p>
 <p>Мне важно, чтобы в моей практике оставалось место и для таких ситуаций.</p>
-<p>Ежемесячно я выделяю два места для бесплатных индивидуальных психологических консультаций женщинам, оказавшимся в сложной жизненной ситуации.</p>
+<p>Ежемесячно я выделяю <strong class="em">два места для бесплатных индивидуальных психологических консультаций</strong> женщинам, оказавшимся в сложной жизненной ситуации.</p>
 <p>Продолжительность встречи — 60 минут.</p>
 <p>Это полноценная психологическая консультация, которая проходит с тем же вниманием к вашей истории и соблюдением профессиональных принципов конфиденциальности.</p>
 <p>Если сейчас вам необходима такая поддержка, вы можете написать мне и уточнить наличие свободных мест.</p>
 <p class="ctar"><button class="btn " type="button" data-msg="Здравствуйте! Хочу уточнить, есть ли свободные места социальной поддержки.">Узнать о свободных местах →</button></p>
 </div></section>
 
-<section id="space"><div class="wrap"><div class="split">
+<section id="space"><div class="wrap"><h2 class="only-m">Моё авторское пространство</h2><div class="split">
   <div>
-    <h2 class="sp-ins"><img src="vk-banner.png" alt="О человеке с самого начала" width="1000" height="281" loading="lazy"></h2>
+    <h2 class="only-d">Моё авторское пространство</h2>
+    <div class="sp-ins"><img src="vk-banner.png" alt="О человеке с самого начала" width="1000" height="281" loading="lazy"></div>
     <p>Мне нравится наблюдать за тем, как устроена человеческая жизнь. Замечать связи между событиями, задавать вопросы, знакомиться с разными научными взглядами и размышлять о том, как всё это проявляется в реальных человеческих историях.</p>
 <p>В своём сообществе ВКонтакте я делюсь тем, что занимает меня как психолога, исследователя и женщину.</p>
 <p>Пишу о том, что изучаю, о чём думаю и что открываю для себя в процессе профессионального и личного развития.</p>
@@ -437,10 +454,9 @@ $$("details.row").forEach(function(d){d.addEventListener("toggle",function(){if(
 // Карусель направлений и раскрытие подробного описания
 var cardCopy={
  woman:'<h3>Женщина и её жизненный опыт</h3><p>На протяжении жизни женщина проходит через множество изменений. Меняются её тело, отношения, представления о себе, желания, ценности и жизненные ориентиры.</p><p>Иногда то, что ещё недавно было привычным и понятным, перестаёт приносить удовлетворение. Возникают вопросы о себе, собственных потребностях, выборе и том, как хочется жить дальше.</p><p>Ко мне можно обратиться, если вы переживаете сложный период, испытываете трудности в отношениях, хотите лучше понимать свои чувства, разобраться в повторяющихся жизненных ситуациях или восстановить контакт с собственным телом.</p><p>Отдельное внимание я уделяю перинатальному периоду — от принятия решения о материнстве и планирования беременности до рождения ребёнка и первых лет его жизни.</p><p>Я работаю с женщинами независимо от того, есть ли у них дети и планируют ли они становиться матерями.</p><p class="ctar"><a class="btn out" href="#grp-woman">Посмотреть все запросы ↓</a></p>',
- early:'<h3>Недоношенные дети и ранняя помощь</h3><p>Особое место в моей профессиональной деятельности занимает работа с семьями недоношенных детей.</p><p>Преждевременное рождение ребёнка может сопровождаться длительной госпитализацией, вынужденной разлукой, страхом за жизнь малыша и неопределённостью относительно его будущего.</p><p>Даже после возвращения домой у родителей могут оставаться тревога, чувство вины, эмоциональное истощение и неуверенность в собственных действиях.</p><p>В этом направлении я объединяю две профессиональные компетенции.</p><h4>Психологическая поддержка родителей</h4><ul class=\"ticks\"><li>Переживание преждевременных родов.</li><li>Реанимация и госпитализация ребёнка.</li><li>Вынужденная разлука.</li><li>Тревога, вина и беспомощность.</li><li>Адаптация семьи после выписки.</li><li>Эмоциональные трудности во взаимодействии с ребёнком.</li></ul><h4>Ранняя помощь ребёнку и семье</h4><ul class=\"ticks\"><li>Понимание особенностей развития недоношенного ребёнка.</li><li>Скорректированный возраст.</li><li>Распознавание поведенческих сигналов малыша.</li><li>Поддержка взаимодействия родителей и ребёнка.</li><li>Создание условий для развития в повседневной жизни.</li><li>Поддержка родительской компетентности.</li></ul><p>В работе я опираюсь на принципы семейно-центрированной ранней помощи.</p><p class=\"ctar\"><a class=\"btn out\" href=\"#preterm\">Перейти к разделу ранней помощи ↓</a></p>',
- loss:'<h3>Потери и травматический опыт</h3><p>Некоторые события продолжают влиять на нашу жизнь спустя месяцы и даже годы.</p><p>Они могут отражаться на эмоциональном состоянии, отношении к собственному телу, близости, доверии к другим людям и ощущении безопасности.</p><p>В моей работе особое место занимают переживания, связанные с потерей беременности, прерыванием беременности, утратой ребёнка, тяжёлыми родами и медицинскими вмешательствами.</p><p>Мне также важно то одиночество, которое человек может испытывать в своём переживании, даже когда рядом есть близкие люди.</p><p>Обратиться за поддержкой можно независимо от того, сколько времени прошло с момента события.</p><p class=\"ctar\"><a class=\"btn out\" href=\"#grp-loss\">Посмотреть все запросы ↓</a></p>'
+loss:'<h3>Потери и травматический опыт</h3><p>Есть события, после которых жизнь разделяется на «до» и «после». Иногда проходят месяцы и даже годы, а пережитое продолжает напоминать о себе в чувствах, телесных реакциях, отношениях и воспоминаниях.</p><p>В своей работе я уделяю особое внимание переживанию горя, перинатальным потерям, травматическому опыту беременности и родов.</p><p>Мне важно и то одиночество, которое человек может испытывать в своём переживании. Даже когда рядом есть близкие люди, некоторые чувства остаются невысказанными, а сама история — не до конца услышанной.</p><p>Здесь можно говорить о том, что произошло, о своих противоречивых чувствах, о том, что изменилось внутри и как теперь складывается ваша жизнь.</p><p>Обратиться за помощью можно независимо от того, сколько времени прошло с момента события.</p><p class="ctar"><a class="btn out" href="#grp-loss">Посмотреть все запросы ↓</a></p>'
 };
-var detail=$("#cardDetail"),cardButtons=$$(".dcard",$("#directionCards"));
+var detail=$("#cardDetail"),cardButtons=$$("[data-card]",$("#directionCards"));
 cardButtons.forEach(function(btn){btn.addEventListener("click",function(){
  var key=btn.dataset.card,wasOpen=btn.getAttribute("aria-expanded")==="true";
  cardButtons.forEach(function(b){b.setAttribute("aria-expanded","false")});
